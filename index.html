@@ -6,6 +6,7 @@
     <title>Dynamic Earth Minerals | Professional Mining Solutions</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* All existing CSS styles remain the same */
         * {
             margin: 0;
             padding: 0;
@@ -286,6 +287,7 @@
             transition: all 0.3s;
             position: relative;
             overflow: hidden;
+            cursor: pointer;
         }
         
         .service-card::before {
@@ -451,6 +453,49 @@
         .space-stat-text {
             font-size: 16px;
             color: var(--light);
+        }
+        
+        /* Space Telecom Logo */
+        .space-telecom-logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .space-telecom-logo img {
+            max-width: 300px;
+            height: auto;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(0, 183, 255, 0.5));
+        }
+        
+        /* Investment Graph Section */
+        .investment-graph {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .graph-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .graph-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+            font-size: 28px;
+        }
+        
+        .graph-subtitle {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--light);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
         }
         
         /* About Section */
@@ -958,6 +1003,111 @@
             color: var(--light);
         }
         
+        /* Footer Logo Styling */
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo img {
+            max-width: 200px;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        /* Service Detail Modal */
+        .service-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 5% auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .modal-header {
+            padding: 20px 30px;
+            background-color: var(--secondary);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            color: #fff;
+            font-size: 24px;
+            margin: 0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal-features {
+            margin: 20px 0;
+        }
+        
+        .modal-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .modal-feature-icon {
+            color: var(--primary);
+            margin-right: 15px;
+            font-size: 18px;
+            margin-top: 3px;
+        }
+        
         /* Animations */
         @keyframes fadeInUp {
             from {
@@ -1064,6 +1214,19 @@
             .space-stats {
                 grid-template-columns: 1fr;
             }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+            
+            .footer-logo img {
+                max-width: 150px;
+            }
+            
+            .space-telecom-logo img {
+                max-width: 250px;
+            }
         }
         
         @media (min-width: 769px) {
@@ -1093,6 +1256,22 @@
             .space-text h2 {
                 font-size: 32px;
             }
+            
+            .modal-header {
+                padding: 15px 20px;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .footer-logo img {
+                max-width: 120px;
+            }
+            
+            .space-telecom-logo img {
+                max-width: 200px;
+            }
         }
     </style>
 </head>
@@ -1117,7 +1296,7 @@
                 <ul>
                     <li><a href="#home">Home</a></li>
                     <li><a href="#services">Services</a></li>
-                    <li><a href="#space-telecom">Space Telecom</a></li>
+                    <li><a href="InvestmentMining.html">Space Telecom</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#equipment">Equipment</a></li>
@@ -1173,35 +1352,35 @@
                 <p>We provide comprehensive mining solutions with a focus on sustainability, efficiency, and safety.</p>
             </div>
             <div class="services-grid">
-                <div class="service-card">
+                <div class="service-card" data-service="mineral-extraction">
                     <div class="service-icon"><i class=""></i></div>
                     <h3>Mineral Extraction</h3>
                     <p>Specialized extraction services for various minerals using cutting-edge technology and sustainable practices. We ensure maximum yield while minimizing environmental impact.</p>
                 </div>
-                <div class="service-card">
+                <div class="service-card" data-service="soil-management">
                     <div class="service-icon"><i class=""></i></div>
                     <h3>Soil Management</h3>
                     <p>Comprehensive soil analysis, treatment, and management solutions to maintain soil integrity during and after mining operations. Our approach prioritizes restoration and rehabilitation.</p>
                 </div>
-                <div class="service-card">
+                <div class="service-card" data-service="drilling-equipment">
                     <div class="service-icon"><i class=""></i></div>
                     <h3>Drilling Equipment</h3>
-                    <p>Advanced drilling equipment and expertise for various mining operations. We provide equipment rental, maintenance, and operator training for optimal performance.</p>
+                    <p>Advanced drilling equipment and expertise for various geological conditions. Our fleet includes state-of-the-art machinery maintained to the highest standards for optimal performance.</p>
                 </div>
-                <div class="service-card">
+                <div class="service-card" data-service="environmental-consulting">
                     <div class="service-icon"><i class=""></i></div>
-                    <h3>Mining Consultancy</h3>
-                    <p>Expert consulting services for mining projects, including feasibility studies, environmental impact assessments, and operational optimization strategies.</p>
+                    <h3>Environmental Consulting</h3>
+                    <p>Expert guidance on environmental compliance, impact assessments, and sustainable mining practices. We help you navigate regulations while implementing eco-friendly solutions.</p>
                 </div>
-                <div class="service-card">
+                <div class="service-card" data-service="logistics-transport">
                     <div class="service-icon"><i class=""></i></div>
-                    <h3>Environmental Rehabilitation</h3>
-                    <p>Comprehensive land rehabilitation services to restore mining sites to their natural state or prepare them for alternative sustainable uses.</p>
+                    <h3>Logistics & Transport</h3>
+                    <p>Efficient transportation and logistics solutions for raw materials and equipment. Our network ensures timely delivery while optimizing costs and minimizing carbon footprint.</p>
                 </div>
-                <div class="service-card">
+                <div class="service-card" data-service="safety-training">
                     <div class="service-icon"><i class=""></i></div>
-                    <h3>Resource Assessment</h3>
-                    <p>Advanced geological surveys and resource estimation to determine the viability and potential of mining sites before investment.</p>
+                    <h3>Safety Training</h3>
+                    <p>Comprehensive safety programs and training for mining personnel. We prioritize worker safety through rigorous protocols, regular drills, and continuous improvement initiatives.</p>
                 </div>
             </div>
         </div>
@@ -1210,62 +1389,69 @@
     <!-- Space Telecom Section -->
     <section class="space-telecom" id="space-telecom">
         <div class="container">
+            <div class="space-telecom-logo">
+                <img src="rty2.png" alt="Space Telecom Logo">
+            </div>
             <div class="section-title">
-                <h2 style="margin: 0; font-size: 24px;">
-                <img src="rty.png" alt="Space Telecom Logo" width="300" height="300" style="vertical-align: middle; object-fit: contain; border-radius: 8px;">
-  
-            </h2>
-                <p>Pioneering the future of resource extraction with advanced AI and robotics in asteroid mining</p>
+                <p>Revolutionizing communication infrastructure for mining operations in remote locations</p>
             </div>
             <div class="space-content">
                 <div class="space-text">
-                    <h2>Mining the Final Frontier</h2>
-                    <p>Earth Dynamic Minerals is expanding its operations beyond our planet with Space Telecom, our revolutionary division dedicated to asteroid mining. Using cutting-edge AI, robotics, and space technology, we're unlocking the vast mineral resources of our solar system.</p>
-                    
+                    <h2>The Final Frontier Beyond Limits</h2>
+                    <p>Space Telecom provides cutting-edge satellite communication solutions specifically designed for mining operations in the most remote and challenging environments. Our technology ensures uninterrupted connectivity for data transmission, equipment monitoring, and personnel safety.</p>
+                    <p>With our advanced satellite network, mining operations can maintain real-time communication with headquarters, monitor equipment performance, and ensure worker safety even in the most isolated locations.</p>
                     <div class="space-features">
                         <div class="space-feature-item">
                             <div class="space-feature-icon"><i class=""></i></div>
                             <div>
-                                <h4>Advanced AI Robotics</h4>
-                                <p>Our autonomous mining drones use sophisticated AI to identify, extract, and process valuable minerals from asteroids with precision and efficiency.</p>
+                                <h4>Global Satellite Coverage</h4>
+                                <p>Connectivity anywhere on Earth, even in the most remote mining sites.</p>
                             </div>
                         </div>
                         <div class="space-feature-item">
                             <div class="space-feature-icon"><i class=""></i></div>
                             <div>
-                                <h4>Space Communication Network</h4>
-                                <p>We've developed a proprietary communication system that enables real-time control and data transmission between Earth and our space mining operations.</p>
+                                <h4>Real-time Data Transmission</h4>
+                                <p>Instant transfer of geological data, equipment metrics, and operational updates.</p>
                             </div>
                         </div>
                         <div class="space-feature-item">
                             <div class="space-feature-icon"><i class=""></i></div>
                             <div>
-                                <h4>In-Situ Resource Utilization</h4>
-                                <p>Our technology allows for processing materials directly in space, reducing the need to transport raw materials back to Earth and making operations more sustainable.</p>
+                                <h4>Secure Communication</h4>
+                                <p>Military-grade encryption for all data transmission and communications.</p>
                             </div>
                         </div>
                     </div>
-                    
-                    <div class="space-stats">
-                        <div class="space-stat">
-                            <div class="space-stat-number">9</div>
-                            <div class="space-stat-text">Asteroids Targeted</div>
-                        </div>
-                        <div class="space-stat">
-                            <div class="space-stat-number">R1.4B</div>
-                            <div class="space-stat-text">Estimated Value</div>
-                        </div>
-                        <div class="space-stat">
-                            <div class="space-stat-number">2026</div>
-                            <div class="space-stat-text">Launch Date</div>
-                        </div>
-                    </div>
-                    
-                    <a href="InvestmentMining.html" class="btn" style="margin-top: 30px; background-color: var(--neon-blue); border-color: var(--neon-blue);">Invest in Space Mining</a>
                 </div>
                 <div class="space-image">
-                    <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Asteroid Mining Concept">
+                    <img src="asteroids-cover.jpg" alt="Space Telecom Satellite">
                 </div>
+            </div>
+            <div class="space-stats">
+                <div class="space-stat">
+                    <div class="space-stat-number">99.9%</div>
+                    <div class="space-stat-text">Uptime Guarantee</div>
+                </div>
+                <div class="space-stat">
+                    <div class="space-stat-number">150+</div>
+                    <div class="space-stat-text">Satellites in Network</div>
+                </div>
+                <div class="space-stat">
+                    <div class="space-stat-number">24/7</div>
+                    <div class="space-stat-text">Technical Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Graph Section -->
+    <section class="investment-graph">
+        <div class="container">
+            <div class="graph-title">Global Investments in Space Mining</div>
+            <p class="graph-subtitle">The space mining industry has seen exponential growth in investments over the past decade, with projections showing continued expansion as technology advances and space exploration becomes more accessible.</p>
+            <div class="graph-container">
+                <canvas id="investmentChart"></canvas>
             </div>
         </div>
     </section>
@@ -1275,37 +1461,36 @@
         <div class="container">
             <div class="section-title">
                 <h2>About Us</h2>
-                <p>Learn more about our company, mission, and values</p>
+                <p>With over a decade of experience, Dynamic Earth Minerals is a leader in sustainable mining practices.</p>
             </div>
             <div class="about-content">
                 <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Mining Operation">
+                    <img src="Pioneering Sustainable Mining.jpg" alt="About Dynamic Earth Minerals">
                 </div>
                 <div class="about-text">
-                    <h2>Earth Dynamic Minerals</h2>
-                    <p>Founded in 2013, Earth Dynamic Minerals has established itself as a leader in sustainable mining practices. Our approach combines traditional expertise with innovative technologies to deliver exceptional results while minimizing environmental impact.</p>
-                    <p>We believe that responsible resource extraction is essential for global development, and we're committed to setting new standards in the mining industry through transparency, safety, and environmental stewardship.</p>
-                    
+                    <h2>Pioneering Sustainable Mining</h2>
+                    <p>Founded in 2013, Dynamic Earth Minerals has established itself as an industry leader in responsible mineral extraction. Our approach combines cutting-edge technology with environmental stewardship to deliver exceptional results while minimizing ecological impact.</p>
+                    <p>We specialize in mineral exploration, extraction, and processing, with a focus on innovative techniques that reduce environmental footprint and enhance operational efficiency.</p>
                     <div class="about-features">
                         <div class="feature-item">
                             <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
                             <div>
-                                <h4>Certified & Licensed</h4>
-                                <p>Fully certified with all required mining licenses and environmental permits.</p>
+                                <h4>ISO 14001 Certified</h4>
+                                <p>Committed to environmental management excellence.</p>
                             </div>
                         </div>
                         <div class="feature-item">
                             <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
                             <div>
-                                <h4>Safety First</h4>
-                                <p>Zero major accidents in the past 5 years through rigorous safety protocols.</p>
+                                <h4>Zero Harm Policy</h4>
+                                <p>Dedicated to the safety and wellbeing of our workforce.</p>
                             </div>
                         </div>
                         <div class="feature-item">
                             <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
                             <div>
-                                <h4>Sustainable Practices</h4>
-                                <p>Committed to environmental rehabilitation and sustainable mining methods.</p>
+                                <h4>Community Engagement</h4>
+                                <p>Active participation in local community development.</p>
                             </div>
                         </div>
                     </div>
@@ -1319,52 +1504,52 @@
         <div class="container">
             <div class="section-title">
                 <h2>Our Projects</h2>
-                <p>Explore our successful mining projects across different regions and mineral types</p>
+                <p>Explore our portfolio of successful mining projects across different regions and minerals.</p>
             </div>
             <div class="project-filters">
                 <button class="filter-btn active" data-filter="all">All Projects</button>
-                <button class="filter-btn" data-filter="gold">Gold</button>
-                <button class="filter-btn" data-filter="diamonds">Diamonds</button>
-                <button class="filter-btn" data-filter="platinum">Platinum</button>
+                <button class="filter-btn" data-filter="gold">Gold Mining</button>
+                <button class="filter-btn" data-filter="copper">Copper Extraction</button>
+                <button class="filter-btn" data-filter="diamond">Diamond Mining</button>
             </div>
             <div class="projects-grid">
                 <div class="project-card" data-category="gold">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Gold Mining Project">
+                        <img src="Gold Mining Project.avif" alt="Gold Mining Project">
                         <div class="project-overlay">
                             <a href="#" class="btn">View Details</a>
                         </div>
                     </div>
                     <div class="project-content">
-                        <span class="project-tag">Gold</span>
-                        <h3>Mpumalanga Gold Extraction</h3>
-                        <p>Large-scale gold mining operation in Mpumalanga with advanced extraction technology and environmental safeguards.</p>
+                        <span class="project-tag">Gold Mining</span>
+                        <h3>Eastern Goldfields Expansion</h3>
+                        <p>Expansion of gold mining operations in the Eastern Goldfields region, increasing production capacity by 40% while implementing advanced water recycling systems.</p>
                     </div>
                 </div>
-                <div class="project-card" data-category="diamonds">
+                <div class="project-card" data-category="copper">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Diamond Mining Project">
+                        <img src="Copper Extraction Project.avif" alt="Copper Extraction Project">
                         <div class="project-overlay">
                             <a href="#" class="btn">View Details</a>
                         </div>
                     </div>
                     <div class="project-content">
-                        <span class="project-tag">Diamonds</span>
-                        <h3>Limpopo Diamond Mine</h3>
-                        <p>Diamond extraction project in Limpopo with state-of-the-art sorting and processing facilities.</p>
+                        <span class="project-tag">Copper Extraction</span>
+                        <h3>Andean Copper Corridor</h3>
+                        <p>Development of a new copper extraction facility in the Andean region, utilizing innovative leaching technology to minimize environmental impact.</p>
                     </div>
                 </div>
-                <div class="project-card" data-category="platinum">
+                <div class="project-card" data-category="diamond">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Platinum Mining Project">
+                        <img src="Diamond Mining Project.jpg" alt="Diamond Mining Project">
                         <div class="project-overlay">
                             <a href="#" class="btn">View Details</a>
                         </div>
                     </div>
                     <div class="project-content">
-                        <span class="project-tag">Platinum</span>
-                        <h3>Bushveld Platinum Complex</h3>
-                        <p>Strategic platinum mining operation in the Bushveld Complex, one of the world's largest platinum reserves.</p>
+                        <span class="project-tag">Diamond Mining</span>
+                        <h3>Northern Diamond Discovery</h3>
+                        <p>Exploration and development of a new diamond deposit in Northern territories, implementing community-focused development programs alongside mining operations.</p>
                     </div>
                 </div>
             </div>
@@ -1376,74 +1561,74 @@
         <div class="container">
             <div class="section-title">
                 <h2>Our Equipment</h2>
-                <p>State-of-the-art mining machinery and technology for efficient and safe operations</p>
+                <p>State-of-the-art machinery and technology for efficient and sustainable mining operations.</p>
             </div>
             <div class="equipment-grid">
-                <div class="equipment-card">
-                    <div class="equipment-image">
-                        <img src="Komatsu PC1250.jpg" alt="Excavator">
-                    </div>
-                    <div class="equipment-content">
-                        <h3>Hydraulic Excavators</h3>
-                        <p>Heavy-duty excavators for large-scale earthmoving and mineral extraction.</p>
-                        <div class="equipment-specs">
-                            <div class="spec-item">
-                                <span>Capacity:</span>
-                                <span>5-8 tons</span>
-                            </div>
-                            <div class="spec-item">
-                                <span>Fuel:</span>
-                                <span>Diesel</span>
-                            </div>
-                            <div class="spec-item">
-                                <span>Power:</span>
-                                <span>450 HP</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 <div class="equipment-card">
                     <div class="equipment-image">
                         <img src="Drillingrigs.jpg" alt="Drilling Rig">
                     </div>
                     <div class="equipment-content">
-                        <h3>Rotary Drilling Rigs</h3>
-                        <p>Advanced drilling equipment for exploration and extraction operations.</p>
+                        <h3>Advanced Drilling Rigs</h3>
+                        <p>High-precision drilling equipment for various geological conditions.</p>
                         <div class="equipment-specs">
                             <div class="spec-item">
-                                <span>Depth:</span>
-                                <span>Up to 1000m</span>
-                            </div>
-                            <div class="spec-item">
-                                <span>Diameter:</span>
-                                <span>75-200mm</span>
+                                <span>Depth Capacity:</span>
+                                <span>3,000m</span>
                             </div>
                             <div class="spec-item">
                                 <span>Power:</span>
-                                <span>300 HP</span>
+                                <span>750 HP</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Automation:</span>
+                                <span>Level 4</span>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="equipment-card">
                     <div class="equipment-image">
-                        <img src="trucks.jpg" alt="Haul Truck">
+                        <img src="Komatsu PC1250.jpg" alt="Excavator">
                     </div>
                     <div class="equipment-content">
-                        <h3>Off-Highway Trucks</h3>
-                        <p>Heavy-duty haul trucks for transporting materials across mining sites.</p>
+                        <h3>Heavy-Duty Excavators</h3>
+                        <p>Large-capacity excavators for efficient material handling.</p>
                         <div class="equipment-specs">
                             <div class="spec-item">
-                                <span>Capacity:</span>
-                                <span>40-100 tons</span>
+                                <span>Bucket Capacity:</span>
+                                <span>15 m³</span>
                             </div>
                             <div class="spec-item">
-                                <span>Engine:</span>
-                                <span>Diesel</span>
+                                <span>Operating Weight:</span>
+                                <span>350 tons</span>
                             </div>
                             <div class="spec-item">
-                                <span>Power:</span>
-                                <span>600-800 HP</span>
+                                <span>Fuel Efficiency:</span>
+                                <span>+15%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-image">
+                        <img src="Mineral Processing Plants.jpg" alt="Processing Plant">
+                    </div>
+                    <div class="equipment-content">
+                        <h3>Mineral Processing Plants</h3>
+                        <p>Modular processing facilities for on-site mineral extraction.</p>
+                        <div class="equipment-specs">
+                            <div class="spec-item">
+                                <span>Processing Capacity:</span>
+                                <span>500 TPH</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Water Recycling:</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="spec-item">
+                                <span>Energy Source:</span>
+                                <span>Hybrid</span>
                             </div>
                         </div>
                     </div>
@@ -1457,19 +1642,19 @@
         <div class="container">
             <div class="section-title">
                 <h2>Client Testimonials</h2>
-                <p>What our clients say about our services and partnership</p>
+                <p>What our clients say about our services and partnership.</p>
             </div>
             <div class="testimonials-slider">
                 <div class="testimonial-card">
                     <div class="testimonial-text">
-                        "Earth Dynamic Minerals delivered exceptional results on our gold extraction project. Their expertise and attention to environmental concerns set them apart in the industry."
+                        "Dynamic Earth Minerals transformed our mining operations with their innovative approaches and commitment to sustainability. Their team's expertise and dedication to safety set them apart in the industry."
                     </div>
                     <div class="testimonial-author">
                         <div class="author-avatar">
-                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client">
+                            <img src="Grievance-management-mechanisms1.jpg.webp" alt="Client">
                         </div>
                         <div class="author-info">
-                            <h4>James Wilson</h4>
+                            <h4>James Mitchell</h4>
                             <p>CEO, Global Resources Inc.</p>
                         </div>
                     </div>
@@ -1483,42 +1668,42 @@
         <div class="container">
             <div class="section-title">
                 <h2>Contact Us</h2>
-                <p>Get in touch with us for inquiries, partnerships, or project discussions</p>
+                <p>Get in touch with our team for inquiries, consultations, or partnership opportunities.</p>
             </div>
             <div class="contact-grid">
                 <div class="contact-info">
-                    <h3>Contact Information</h3>
+                    <h3>Get In Touch</h3>
                     <div class="contact-detail">
                         <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
-                            <h4>Address</h4>
-                            <p>21 Junction Parktown , Industrial Area<br>Johannesburg, South Africa</p>
+                            <h4>Our Location</h4>
+                            <p>123 Mining District, Mineral City, MC 10101</p>
                         </div>
                     </div>
                     <div class="contact-detail">
-                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
                         <div>
-                            <h4>Phone</h4>
-                            <p>+27 72 211 0805</p>
+                            <h4>Phone Number</h4>
+                            <p>+27 72 211-0805</p>
                         </div>
                     </div>
                     <div class="contact-detail">
                         <div class="contact-icon"><i class="fas fa-envelope"></i></div>
                         <div>
-                            <h4>Email</h4>
-                            <p>info@earthdynamicminerals.co.za</p>
+                            <h4>Email Address</h4>
+                            <p>info@dynamicearthminerals.com</p>
                         </div>
                     </div>
                     <div class="contact-detail">
                         <div class="contact-icon"><i class="fas fa-clock"></i></div>
                         <div>
-                            <h4>Business Hours</h4>
-                            <p>Monday - Friday: 8:00 AM - 5:00 PM</p>
+                            <h4>Working Hours</h4>
+                            <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
                         </div>
                     </div>
                 </div>
                 <div class="contact-form">
-                    <h3>Send Us a Message</h3>
+                    <h3>Send Message</h3>
                     <form id="contactForm">
                         <div class="form-group">
                             <input type="text" class="form-control" placeholder="Your Name" required>
@@ -1532,7 +1717,7 @@
                         <div class="form-group">
                             <textarea class="form-control" placeholder="Your Message" required></textarea>
                         </div>
-                        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                        <button type="submit" class="btn">Send Message</button>
                     </form>
                 </div>
             </div>
@@ -1544,8 +1729,11 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <h3>Earth Dynamic Minerals</h3>
-                    <p>Leading the way in sustainable mining practices with a commitment to environmental stewardship and community development.</p>
+                    <!-- Logo in footer -->
+                    <div class="footer-logo">
+                        <img src="logo33.png" alt="Dynamic Earth Minerals Logo">
+                    </div>
+                    <p>Leading the way in sustainable mining practices with innovation, expertise, and commitment to environmental stewardship.</p>
                     <ul class="social-links">
                         <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
                         <li><a href="#"><i class="fab fa-twitter"></i></a></li>
@@ -1568,30 +1756,43 @@
                 <div class="footer-col">
                     <h3>Our Services</h3>
                     <ul class="footer-links">
-                        <li><a href="#">Mineral Extraction</a></li>
-                        <li><a href="#">Soil Management</a></li>
-                        <li><a href="#">Drilling Equipment</a></li>
-                        <li><a href="#">Mining Consultancy</a></li>
-                        <li><a href="#">Environmental Rehabilitation</a></li>
-                        <li><a href="#">Resource Assessment</a></li>
+                        <li><a href="#" data-service="mineral-extraction">Mineral Extraction</a></li>
+                        <li><a href="#" data-service="soil-management">Soil Management</a></li>
+                        <li><a href="#" data-service="drilling-equipment">Drilling Equipment</a></li>
+                        <li><a href="#" data-service="environmental-consulting">Environmental Consulting</a></li>
+                        <li><a href="#" data-service="logistics-transport">Logistics & Transport</a></li>
+                        <li><a href="#" data-service="safety-training">Safety Training</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h3>Newsletter</h3>
-                    <p>Subscribe to our newsletter to receive updates on our projects and services.</p>
+                    <p>Subscribe to our newsletter for the latest updates and insights in the mining industry.</p>
                     <div class="newsletter">
                         <form class="newsletter-form">
-                            <input type="email" class="newsletter-input" placeholder="Your Email" required>
+                            <input type="email" class="newsletter-input" placeholder="Your Email">
                             <button type="submit" class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
                         </form>
                     </div>
                 </div>
             </div>
             <div class="copyright">
-                <p>&copy; 2023 Earth Dynamic Minerals. All Rights Reserved.</p>
+                <p>&copy; 2025 Dynamic Earth Minerals. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
+
+    <!-- Service Detail Modal -->
+    <div class="service-modal" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Service Details</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+    </div>
 
     <script>
         // Header scroll effect
@@ -1607,7 +1808,7 @@
         // Mobile menu toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mainNav = document.getElementById('mainNav');
-        
+
         mobileMenuBtn.addEventListener('click', function() {
             mainNav.classList.toggle('active');
             if (mainNav.classList.contains('active')) {
@@ -1617,25 +1818,228 @@
             }
         });
 
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Service cards click functionality
+        const serviceCards = document.querySelectorAll('.service-card');
+        const serviceModal = document.getElementById('serviceModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const closeModal = document.getElementById('closeModal');
+
+        // Service data
+        const serviceData = {
+            'mineral-extraction': {
+                title: 'Mineral Extraction',
+                image: 'mineral-extraction.jpg',
+                description: 'Our mineral extraction services utilize advanced technologies to maximize yield while minimizing environmental impact. We specialize in extracting a wide range of minerals including gold, copper, diamonds, and rare earth elements.',
+                features: [
+                    'Advanced geological surveying and analysis',
+                    'Precision drilling and blasting techniques',
+                    'Efficient ore processing and refinement',
+                    'Environmental impact mitigation strategies',
+                    'Compliance with international mining standards'
+                ],
+                benefits: [
+                    'Increased extraction efficiency',
+                    'Reduced environmental footprint',
+                    'Enhanced worker safety',
+                    'Optimized resource utilization'
+                ]
+            },
+            'soil-management': {
+                title: 'Soil Management',
+                image: 'soil-management.jpg',
+                description: 'Our comprehensive soil management solutions ensure the integrity and fertility of soil during and after mining operations. We implement cutting-edge techniques for soil analysis, treatment, and restoration.',
+                features: [
+                    'Detailed soil composition analysis',
+                    'Customized soil stabilization methods',
+                    'Erosion control and prevention systems',
+                    'Soil rehabilitation and restoration programs',
+                    'Continuous monitoring and assessment'
+                ],
+                benefits: [
+                    'Preserved soil fertility',
+                    'Reduced erosion and land degradation',
+                    'Faster site rehabilitation',
+                    'Compliance with environmental regulations'
+                ]
+            },
+            'drilling-equipment': {
+                title: 'Drilling Equipment',
+                image: 'drilling-equipment.jpg',
+                description: 'We provide state-of-the-art drilling equipment and expertise for various geological conditions. Our fleet includes the latest technology maintained to the highest standards for optimal performance and reliability.',
+                features: [
+                    'Advanced rotary and percussion drilling rigs',
+                    'Real-time drilling data monitoring systems',
+                    'Automated drilling control for precision',
+                    'Remote operation capabilities',
+                    'Comprehensive maintenance and support services'
+                ],
+                benefits: [
+                    'Increased drilling precision and efficiency',
+                    'Reduced operational downtime',
+                    'Enhanced safety through automation',
+                    'Adaptability to various geological conditions'
+                ]
+            },
+            'environmental-consulting': {
+                title: 'Environmental Consulting',
+                image: 'environmental-consulting.jpg',
+                description: 'Our environmental consulting services provide expert guidance on compliance, impact assessments, and sustainable mining practices. We help navigate complex regulations while implementing eco-friendly solutions.',
+                features: [
+                    'Environmental impact assessments',
+                    'Regulatory compliance guidance',
+                    'Sustainability strategy development',
+                    'Carbon footprint analysis and reduction plans',
+                    'Biodiversity conservation programs'
+                ],
+                benefits: [
+                    'Reduced regulatory risks',
+                    'Enhanced corporate reputation',
+                    'Cost savings through efficient resource use',
+                    'Long-term sustainability of operations'
+                ]
+            },
+            'logistics-transport': {
+                title: 'Logistics & Transport',
+                image: 'logistics-transport.jpg',
+                description: 'Our efficient transportation and logistics solutions ensure timely delivery of raw materials and equipment while optimizing costs and minimizing environmental impact through strategic planning and advanced tracking systems.',
+                features: [
+                    'Comprehensive supply chain management',
+                    'Fleet optimization and route planning',
+                    'Real-time tracking and monitoring',
+                    'Customized logistics solutions',
+                    'Emergency response and contingency planning'
+                ],
+                benefits: [
+                    'Reduced transportation costs',
+                    'Improved delivery timelines',
+                    'Enhanced supply chain visibility',
+                    'Lower carbon emissions'
+                ]
+            },
+            'safety-training': {
+                title: 'Safety Training',
+                image: 'safety-training.jpg',
+                description: 'Our comprehensive safety programs and training ensure the highest standards of workplace safety for mining personnel. We prioritize worker wellbeing through rigorous protocols, regular drills, and continuous improvement initiatives.',
+                features: [
+                    'Customized safety training programs',
+                    'Emergency response and evacuation drills',
+                    'Equipment operation safety protocols',
+                    'Health and wellness initiatives',
+                    'Continuous safety performance monitoring'
+                ],
+                benefits: [
+                    'Reduced workplace accidents and injuries',
+                    'Improved regulatory compliance',
+                    'Enhanced employee morale and retention',
+                    'Lower insurance and compensation costs'
+                ]
+            }
+        };
+
+        // Add click event to service cards
+        serviceCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const serviceId = this.getAttribute('data-service');
+                const service = serviceData[serviceId];
                 
-                if (mainNav.classList.contains('active')) {
-                    mainNav.classList.remove('active');
-                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
-                }
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
+                if (service) {
+                    modalTitle.textContent = service.title;
+                    
+                    let featuresHTML = '';
+                    service.features.forEach(feature => {
+                        featuresHTML += `<div class="modal-feature">
+                            <div class="modal-feature-icon"><i class="fas fa-check"></i></div>
+                            <div>${feature}</div>
+                        </div>`;
                     });
+                    
+                    let benefitsHTML = '';
+                    service.benefits.forEach(benefit => {
+                        benefitsHTML += `<li>${benefit}</li>`;
+                    });
+                    
+                    modalBody.innerHTML = `
+                        <div class="modal-image">
+                            <img src="${service.image}" alt="${service.title}">
+                        </div>
+                        <p>${service.description}</p>
+                        <h4>Key Features:</h4>
+                        <div class="modal-features">
+                            ${featuresHTML}
+                        </div>
+                        <h4>Benefits:</h4>
+                        <ul>
+                            ${benefitsHTML}
+                        </ul>
+                    `;
+                    
+                    serviceModal.style.display = 'block';
+                }
+            });
+        });
+
+        // Close modal functionality
+        closeModal.addEventListener('click', function() {
+            serviceModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === serviceModal) {
+                serviceModal.style.display = 'none';
+            }
+        });
+
+        // Service links in footer
+        const serviceLinks = document.querySelectorAll('.footer-links a[data-service]');
+        serviceLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const serviceId = this.getAttribute('data-service');
+                const service = serviceData[serviceId];
+                
+                if (service) {
+                    modalTitle.textContent = service.title;
+                    
+                    let featuresHTML = '';
+                    service.features.forEach(feature => {
+                        featuresHTML += `<div class="modal-feature">
+                            <div class="modal-feature-icon"><i class="fas fa-check"></i></div>
+                            <div>${feature}</div>
+                        </div>`;
+                    });
+                    
+                    let benefitsHTML = '';
+                    service.benefits.forEach(benefit => {
+                        benefitsHTML += `<li>${benefit}</li>`;
+                    });
+                    
+                    modalBody.innerHTML = `
+                        <div class="modal-image">
+                            <img src="${service.image}" alt="${service.title}">
+                        </div>
+                        <p>${service.description}</p>
+                        <h4>Key Features:</h4>
+                        <div class="modal-features">
+                            ${featuresHTML}
+                        </div>
+                        <h4>Benefits:</h4>
+                        <ul>
+                            ${benefitsHTML}
+                        </ul>
+                    `;
+                    
+                    serviceModal.style.display = 'block';
                 }
             });
         });
@@ -1661,7 +2065,7 @@
             });
         }
 
-        // Initialize stats animation when in viewport
+        // Intersection Observer for stats animation
         const statsSection = document.querySelector('.stats');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1677,7 +2081,7 @@
         // Project filtering
         const filterBtns = document.querySelectorAll('.filter-btn');
         const projectCards = document.querySelectorAll('.project-card');
-        
+
         filterBtns.forEach(btn => {
             btn.addEventListener('click', function() {
                 // Remove active class from all buttons
@@ -1697,12 +2101,113 @@
             });
         });
 
+        // Investment Chart
+        const ctx = document.getElementById('investmentChart').getContext('2d');
+        const investmentChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Global Space Mining Investments (Billions USD)',
+                    data: [0.5, 1.2, 2.1, 3.5, 5.2, 8.7, 15.3, 22.8, 35.6, 52.1],
+                    borderColor: '#00b7ff',
+                    backgroundColor: 'rgba(0, 183, 255, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#00b7ff',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            color: '#fff',
+                            font: {
+                                size: 14
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        borderColor: '#00b7ff',
+                        borderWidth: 1
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#fff',
+                            callback: function(value) {
+                                return '$' + value + 'B';
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Investment (Billions USD)',
+                            color: '#fff'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#fff'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Year',
+                            color: '#fff'
+                        }
+                    }
+                }
+            }
+        });
+
         // Form submission
         const contactForm = document.getElementById('contactForm');
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
             alert('Thank you for your message! We will get back to you soon.');
             contactForm.reset();
+        });
+
+        // Newsletter form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing to our newsletter!');
+            newsletterForm.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
         });
     </script>
 </body>
